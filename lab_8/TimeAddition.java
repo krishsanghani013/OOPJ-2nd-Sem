@@ -1,62 +1,44 @@
-import java.util.Scanner;
+/*Write a program to add two different Time class’s objects. Time class contains 3
+fields hours, Minute and Seconds. (Take input from user and assume user will
+always enter a valid data, e.g. if Time1 is 02:55:55 and Time2 is 03:07:10 then
+result is 06:03:05)(easy and basic)*/
 
 class Time {
     int hours;
     int minutes;
     int seconds;
-    
-    Time(int h, int m, int s) {
-        this.hours = h;
-        this.minutes = m;
-        this.seconds = s;
+
+    // Parameterized constructor
+    public Time(int hours, int minutes, int seconds) {
+        this.hours = hours;
+        this.minutes = minutes;
+        this.seconds = seconds;
     }
-    
-    Time addTime(Time t1, Time t2) {
-        int totalSeconds = t1.seconds + t2.seconds;
-        int totalMinutes = t1.minutes + t2.minutes + (totalSeconds / 60);
-        int totalHours = t1.hours + t2.hours + (totalMinutes / 60);
-        
-        int remainingSeconds = totalSeconds % 60;
-        int remainingMinutes = totalMinutes % 60;
-        
-        Time result = new Time(totalHours, remainingMinutes, remainingSeconds);
-        return result;
+
+    // Method to add two Time objects
+    public Time add(Time other) {
+        int totalSeconds = this.seconds + other.seconds;
+        int totalMinutes = this.minutes + other.minutes + totalSeconds / 60;
+        int totalHours = this.hours + other.hours + totalMinutes / 60;
+
+        return new Time(totalHours % 24, totalMinutes % 60, totalSeconds % 60);
     }
-    
-    void displayTime() {
-        System.out.printf("%02d:%02d:%02d\n", hours, minutes, seconds);
+
+    // Method to display the time
+    public String toString() {
+        return String.format("%02d:%02d:%02d", hours, minutes, seconds);
     }
 }
 
 public class TimeAddition {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        
-        System.out.println("Enter Time 1 (hours minutes seconds):");
-        int h1 = sc.nextInt();
-        int m1 = sc.nextInt();
-        int s1 = sc.nextInt();
-        
-        System.out.println("Enter Time 2 (hours minutes seconds):");
-        int h2 = sc.nextInt();
-        int m2 = sc.nextInt();
-        int s2 = sc.nextInt();
-        
-        Time time1 = new Time(h1, m1, s1);
-        Time time2 = new Time(h2, m2, s2);
-        
-        Time timeObj = new Time(0, 0, 0);
-        Time result = timeObj.addTime(time1, time2);
-        
-        System.out.println("\nTime 1: ");
-        time1.displayTime();
-        
-        System.out.println("Time 2: ");
-        time2.displayTime();
-        
-        System.out.println("Result: ");
-        result.displayTime();
-        
-        sc.close();
+        Time time1 = new Time(2, 55, 55);
+        Time time2 = new Time(3, 7, 10);
+
+        Time sum = time1.add(time2);
+
+        System.out.println("Time 1: " + time1);
+        System.out.println("Time 2: " + time2);
+        System.out.println("Sum of Time: " + sum);
     }
 }

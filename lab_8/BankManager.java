@@ -5,7 +5,7 @@ class Bank {
     double balance;
 
     static String b_name;
-    static double ir;
+    static double interestRate;
 
     Bank(int accountNo, double balance) {
         this.accountNo = accountNo;
@@ -14,14 +14,14 @@ class Bank {
 
     static void setBankName(String name, double rate) {
         b_name = name;
-        ir = rate;
+        interestRate = rate;
     }
 
     void display() {
         System.out.println("Account No: " + accountNo);
         System.out.println("Balance: " + balance);
         System.out.println("Bank Name: " + b_name);
-        System.out.println("Interest Rate: " + ir);
+        System.out.println("Interest Rate: " + interestRate);
         System.out.println();
     }
 }
@@ -39,11 +39,11 @@ public class BankManager {
         Bank.setBankName(name, rate);
 
         System.out.print("Enter number of accounts to create: ");
-        int nacc = sc.nextInt();
+        int n = sc.nextInt();
 
-        Bank[] accounts = new Bank[nacc];
+        Bank[] accounts = new Bank[n];
 
-        for (int i = 0; i < nacc; i++) {
+        for (int i = 0; i < n; i++) {
             System.out.print("Enter Account No: ");
             int accNo = sc.nextInt();
 
@@ -54,7 +54,7 @@ public class BankManager {
         }
 
         System.out.println("\nAccount Details:");
-        for (int i = 0; i < nacc; i++) {
+        for (int i = 0; i < n; i++) {
             accounts[i].display();
         }
 

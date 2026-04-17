@@ -4,8 +4,6 @@ one instance variable of type String that indicates the color of a vegetable. Cr
 display instances of these objects. Override the toString() method of object to return a
 string with the name of vegetable and its color. */
 
-import java.util.*;
-
 abstract class Vegetable {
 
     String color;

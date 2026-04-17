@@ -2,25 +2,13 @@
 startEngine() and stopEngine(). Create subclasses Car and Motorcycle that extend the
 Vehicle class and implement the respective methods to start and stop the engines for
 each vehicle type */
-class Vehicle {
-    Vehicle() {
-        System.out.println("Vehicle created.");
-    }
 
-    void startEngine() {
-        System.out.println("Vehicle engine started.");
-    }
-
-    void stopEngine() {
-        System.out.println("Vehicle engine stopped.");
-    }
+abstract class Vehicle {
+    abstract void startEngine();
+    abstract void stopEngine();
 }
 
 class Car extends Vehicle {
-    Car() {
-        super();
-    }
-
     void startEngine() {
         System.out.println("Car engine started.");
     }
@@ -30,11 +18,25 @@ class Car extends Vehicle {
     }
 }
 
-public class CarDemo {
+class Motorcycle extends Vehicle {
+    void startEngine() {
+        System.out.println("Motorcycle engine started.");
+    }
 
+    void stopEngine() {
+        System.out.println("Motorcycle engine stopped.");
+    }
+}
+
+public class CarDemo {
     public static void main(String[] args) {
-        Car car = new Car();
-        car.startEngine();
-        car.stopEngine();
+        Vehicle myCar = new Car();
+        Vehicle myMotorcycle = new Motorcycle();
+
+        myCar.startEngine();
+        myCar.stopEngine();
+
+        myMotorcycle.startEngine();
+        myMotorcycle.stopEngine();
     }
 }
