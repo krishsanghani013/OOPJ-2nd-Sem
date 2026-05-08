@@ -19,7 +19,7 @@ class Pat9 {
         int rows = sc.nextInt();
 
         for (int i = 1; i <= rows; i++) {
-            for (int j = rows; j > i; j--) {
+            for (int j = 0; j < rows - i; j++) {
                 System.out.print(" ");
             }
             for (int k = 1; k <= i; k++) {
@@ -28,11 +28,11 @@ class Pat9 {
             System.out.println();
         }
 
-        for (int i = rows - 1; i >= 1; i--) {
-            for (int j = rows; j > i; j--) {
+        for (int i = 1; i < rows; i++) {
+            for (int j = 0; j < i; j++) {
                 System.out.print(" ");
             }
-            for (int k = 1; k <= i; k++) {
+            for (int k = 1; k <= rows - i; k++) {
                 System.out.print("* ");
             }
             System.out.println();

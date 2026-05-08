@@ -15,6 +15,13 @@ class Pat4 {
         System.out.println("Enter rows");
         int rows = sc.nextInt();
 
+        for (int i = 1; i <= rows; i++) {
+            for (int j = 1; j <= rows - i + 1; j++) {
+                System.out.print(j + " ");
+            }
+            System.out.println();
+        }
+
 
         sc.close();
     }
